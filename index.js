@@ -9,6 +9,9 @@ app.use(cors());
 // PostgreSQL connection
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
+  ssl: {
+    rejectUnauthorized: false
+  },
 });
 
 // Test route
@@ -27,7 +30,6 @@ app.get('/api/members', async (req, res) => {
   }
 });
 
-// (Optional) GET one member by ID
 
 // Start server
 const PORT = process.env.PORT || 3001;
